@@ -65,8 +65,9 @@ export async function fetchIssues(
     const body = (await response.json()) as { total?: number; issues?: Issue[] };
     total = typeof body.total === "number" ? body.total : 0;
     collected.push(...(body.issues ?? []));
+    if (page * 100 >= total) break;
     page += 1;
-  } while (page * 100 >= total && (page - 1) * 100 < total);
+  } while (true);
 
   return collected;
 }
