@@ -32,7 +32,13 @@ function hoursBetween(startedAt: string, endedAt: string): number {
   const startMs = Date.parse(startedAt);
   const endMs = Date.parse(endedAt);
   if (Number.isNaN(startMs) || Number.isNaN(endMs)) return 0;
-  return (endMs - startMs) / 3600000;
+  return Math.max(0, (endMs - startMs) / 3600000);
+}
+
+function formatSeconds(seconds: number): string {
+  const total = Math.max(0, Math.round(seconds));
+  if (total < 60) return `${total}s`;
+  return `${Math.floor(total / 60)}m ${total % 60}s`;
 }
 
 export function renderReport(input: ReportInput): string {
@@ -45,25 +51,41 @@ export function renderReport(input: ReportInput): string {
   const rows: { stage: string; reason: string; count: number }[] = [];
   for (const result of input.results) {
     if (result.outcome !== "rejected") continue;
+    const shortReason =
+      result.reason.split(": ", 1)[0]?.trim() || "no reason recorded";
     const existing = rows.find(
-      (row) => row.stage === result.stage && row.reason === result.reason,
+      (row) => row.stage === result.stage && row.reason === shortReason,
     );
     if (existing) {
       existing.count += 1;
     } else {
-      rows.push({ stage: result.stage, reason: result.reason, count: 1 });
+      rows.push({ stage: result.stage, reason: shortReason, count: 1 });
     }
   }
   rows.sort((a, b) => b.count - a.count);
 
+  const prsByFixes = [...input.prs].sort((a, b) => b.fixes - a.fixes);
+
   const needsYou =
     input.prs.length === 0
       ? `<p>Nothing to review.</p>`
-      : `<ul>${input.prs
-          .map(
-            (pr) =>
-              `<li><strong>${escapeHtml(pr.file)}</strong> — ${pr.fixes} fix${pr.fixes === 1 ? "" : "es"}: ${linkOrText(pr.url)}</li>`,
-          )
+      : `<ul>${prsByFixes
+          .map((pr) => {
+            const keptForFile = input.results.filter(
+              (r) => r.outcome === "kept" && r.file === pr.file,
+            );
+            const keptList = keptForFile
+              .map(
+                (r) =>
+                  `<li>line ${r.line}: ${escapeHtml(r.message)} (${escapeHtml(r.rule)})</li>`,
+              )
+              .join("");
+            const details =
+              keptForFile.length > 0
+                ? `<details><summary>Show fixes</summary><ul>${keptList}</ul></details>`
+                : "";
+            return `<li><strong>${escapeHtml(pr.file)}</strong> — ${pr.fixes} fix${pr.fixes === 1 ? "" : "es"}: ${linkOrText(pr.url)}${details}</li>`;
+          })
           .join("")}</ul>`;
 
   const rejectionTable =
@@ -109,7 +131,7 @@ ${rows
   * { box-sizing: border-box; }
   body {
     margin: 0 auto;
-    max-width: 40rem;
+    max-width: 60rem;
     padding: 1rem;
     background: var(--bg);
     color: var(--fg);
@@ -148,35 +170,47 @@ ${rows
   th { color: var(--muted); }
   .note { color: var(--muted); font-size: 0.85rem; margin-top: 2rem; }
   ul { padding-left: 1.2rem; }
+  .scroll { overflow-x: auto; }
+  .scroll table { min-width: 44rem; }
   a { color: inherit; }
 </style>
 </head>
 <body>
 <h1>Night Crew morning report</h1>
 <p class="meta">${escapeHtml(input.target)} — ${escapeHtml(input.date)}</p>
-<p>${kept} of ${attempted} fixes kept overnight. ${input.prs.length} pull request${input.prs.length === 1 ? "" : "s"} need your review.</p>
+${attempted > 0 ? `<p>${kept} of ${attempted} fixes kept overnight. ${input.prs.length === 1 ? "1 pull request needs your review." : `${input.prs.length} pull requests need your review.`}</p>
+<p class="meta">${input.backlogBefore} open issues before the shift, ${input.queued} queued, ${attempted} attempted.</p>` : "<p>No fixes were attempted. Nothing to review.</p>"}
 <div class="tiles">
   <div class="tile"><span class="value">${kept}</span><span class="label">Fixes kept</span></div>
   <div class="tile"><span class="value">${rejected}</span><span class="label">Rejected</span></div>
   <div class="tile"><span class="value">${notAttempted}</span><span class="label">Not attempted</span></div>
-  <div class="tile"><span class="value">${hours}</span><span class="label">Hours on shift</span></div>
+  <div class="tile"><span class="value">${hours}</span><span class="label">Hours since start</span></div>
   <div class="tile"><span class="value">${input.restarts}</span><span class="label">Restarts survived</span></div>
 </div>
 <h2>Needs you</h2>
 ${needsYou}
 ${rejectionTable}
 <h2>Every attempt</h2>
+<div class="scroll">
 <table>
-<thead><tr><th>Outcome</th><th>Rule</th><th>File</th><th>Line</th><th>Message</th><th>Seconds</th><th>Reason</th></tr></thead>
+<thead><tr><th>Outcome</th><th>Rule</th><th>File</th><th>Line</th><th>Message</th><th>Time</th><th>Reason</th></tr></thead>
 <tbody>
 ${input.results
-  .map(
-    (result) =>
-      `<tr><td>${escapeHtml(result.outcome)}</td><td>${escapeHtml(result.rule)}</td><td>${escapeHtml(result.file)}</td><td>${result.line}</td><td>${escapeHtml(result.message)}</td><td>${result.seconds}</td><td>${escapeHtml(result.reason)}</td></tr>`,
-  )
+  .map((result) => {
+    const outcomeText = escapeHtml(result.outcome);
+    const outcome =
+      result.prUrl !== undefined && result.prUrl.startsWith("https://")
+        ? `<a href="${escapeHtml(result.prUrl)}" rel="noopener">${outcomeText}</a>`
+        : outcomeText;
+    const reason = result.reason;
+    const reasonText =
+      reason.length > 160 ? `${escapeHtml(reason.slice(0, 160))}...` : escapeHtml(reason);
+    return `<tr><td>${outcome}</td><td>${escapeHtml(result.rule)}</td><td>${escapeHtml(result.file)}</td><td>${result.line}</td><td>${escapeHtml(result.message)}</td><td>${formatSeconds(result.seconds)}</td><td>${reasonText}</td></tr>`;
+  })
   .join("\n")}
 </tbody>
 </table>
+</div>
 <p class="note">The backlog number only drops after you merge. Open issues before the shift: ${input.backlogBefore}.</p>
 </body>
 </html>
