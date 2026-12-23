@@ -46,6 +46,7 @@ interface Config {
   shiftHours: number;
   runDir: string;
   limit: number | undefined;
+  modelUrl: string;
 }
 
 function readConfig(): Config {
@@ -93,6 +94,7 @@ function readConfig(): Config {
     shiftHours: Number(env.SHIFT_HOURS ?? 7),
     runDir: env.RUN_DIR ?? "runs/current",
     limit,
+    modelUrl: env.MODEL_URL ?? "http://127.0.0.1:11434/api/version",
   };
 }
 
@@ -165,6 +167,27 @@ async function main(): Promise<void> {
     writeJson(statePath, state);
   }
 
+  async function waitOnline(issueKey: string): Promise<void> {
+    while (!shiftOver()) {
+      const targets = [
+        "https://sonarcloud.io/api/server/version",
+        "https://api.github.com",
+        config.modelUrl,
+      ];
+      const results = await Promise.allSettled(
+        targets.map(async (url) => {
+          await fetch(url, { signal: AbortSignal.timeout(15000) });
+        }),
+      );
+      const failed = results.some((result) => result.status === "rejected");
+      if (!failed) {
+        return;
+      }
+      log("Scout", "network or model server down, waiting", issueKey);
+      await delay(60000);
+    }
+  }
+
   let state: CrewState;
   if (fs.existsSync(statePath)) {
     const saved = readJson<CrewState>(statePath, {} as CrewState);
@@ -177,6 +200,12 @@ async function main(): Promise<void> {
       prs: saved.prs ?? [],
     };
     log("Scout", "restarted");
+    const killResult = await run(
+      "pkill",
+      ["-KILL", "-f", "--", "--prompt Fix a SonarQube issue in"],
+      ".",
+    );
+    void killResult;
     saveState();
   } else {
     const backlog = await fetchIssues(config.projectKey);
@@ -201,11 +230,11 @@ async function main(): Promise<void> {
       const issue = state.queue.find((candidate) => candidate.key === issueKey);
       if (!issue) throw new Error(`issue ${issueKey} is not in the queue`);
       const file = filePath(issue);
+      await prepareWorktree(config.repo, worktree, file, config.base);
       if (await isFixed(config.repo, file, issueKey)) {
         log("Fixer", "already fixed", issueKey);
         return { skipped: true };
       }
-      await prepareWorktree(config.repo, worktree, file, config.base);
       const source = fs.readFileSync(nodePath.join(worktree, file), "utf8");
       const ruleText = await fetchRuleText(issue.rule, config.org);
       let prompt = buildPrompt(issue, ruleText, source);
@@ -245,15 +274,27 @@ async function main(): Promise<void> {
       const file = filePath(issue);
       const body =
         "These are small automated SonarQube fixes. A person must review them before merging.";
-      const pr = await publish(
-        worktree,
-        config.slug,
-        branchFor(file),
-        config.base,
-        `Night Crew: ${file}`,
-        body,
-        config.gh,
-      );
+      let pr = undefined!;
+      for (let tryNumber = 1; ; tryNumber += 1) {
+        try {
+          pr = await publish(
+            worktree,
+            config.slug,
+            branchFor(file),
+            config.base,
+            `Night Crew: ${file}`,
+            body,
+            config.gh,
+          );
+          break;
+        } catch (err) {
+          if (tryNumber === 3 || shiftOver()) {
+            throw err;
+          }
+          await delay(15000);
+          await waitOnline(issueKey);
+        }
+      }
       const head = await run("git", ["rev-parse", "HEAD"], worktree);
       if (head.code !== 0) {
         throw new Error(head.stderr);
@@ -295,6 +336,11 @@ async function main(): Promise<void> {
     if (!issue) return;
     const file = filePath(issue);
     try {
+      const headLog = await run("git", ["log", "-1", "--format=%B"], worktree);
+      if (headLog.code !== 0 || !headLog.stdout.includes(issueKey)) {
+        log("Publisher", "HEAD is not this issue's commit, no reset", issueKey);
+        return;
+      }
       const reset = await run("git", ["reset", "--hard", "HEAD~1"], worktree);
       if (reset.code !== 0) {
         log("Publisher", `git reset failed: ${firstTwoHundred(reset.stderr)}`, issueKey);
@@ -323,6 +369,19 @@ async function main(): Promise<void> {
             config.gh,
           );
         }
+      } else {
+        const branch = branchFor(file);
+        const deleted = await run("git", ["push", "origin", "--delete", branch], worktree);
+        if (deleted.code !== 0) {
+          log("Publisher", `branch delete failed: ${firstTwoHundred(deleted.stderr)}`, issueKey);
+        } else {
+          const entryIndex = state.prs.findIndex((candidate) => candidate.file === file);
+          if (entryIndex >= 0) {
+            state.prs.splice(entryIndex, 1);
+          }
+          saveState();
+          log("Publisher", "removed the rejected pull request branch", issueKey);
+        }
       }
     } catch (err) {
       log("Publisher", `clean-up failed: ${firstTwoHundred(String(err))}`, issueKey);
@@ -339,6 +398,7 @@ async function main(): Promise<void> {
     };
 
     while (attempts < 3 && !shiftOver()) {
+      await waitOnline(issue.key);
       attempts += 1;
       const agentBefore = `attempt ${attempts}`;
       log("Scout", `${agentBefore} starting`, issue.key);

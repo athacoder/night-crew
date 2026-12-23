@@ -42,7 +42,7 @@ export function buildPrompt(
     `Code around line ${line} (the numbers are line numbers, not part of the file):`,
     code,
     "",
-    `Fix only this one issue by editing ${file}. Make the smallest possible change, keep behaviour identical, keep indentation, and do not touch any other line or file. Make the edit with your file editing tool; replying without editing the file is a failure. Copy the old text exactly as it is in the file, with its indentation and without the line numbers.`,
+    `Fix only this one issue by editing ${file}. Make the smallest possible change, keep behaviour identical, keep indentation, and do not touch any other line or file. Make the edit with your file editing tool; replying without editing the file is a failure. Copy the old text exactly as it is in the file, with its indentation and without the line numbers. Do not run any shell command, git, python or test: a separate checker does that. As soon as the edit is applied, stop.`,
   ].join("\n");
 }
 
