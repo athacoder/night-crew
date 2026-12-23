@@ -66,6 +66,17 @@ export function renderReport(input: ReportInput): string {
 
   const prsByFixes = [...input.prs].sort((a, b) => b.fixes - a.fixes);
 
+  const prSentence =
+    input.prs.length === 1
+      ? "1 pull request needs your review."
+      : `${input.prs.length} pull requests need your review.`;
+
+  const summary =
+    attempted > 0
+      ? `<p>${kept} of ${attempted} fixes kept overnight. ${prSentence}</p>
+	<p class="meta">${input.backlogBefore} open issues before the shift, ${input.queued} queued, ${attempted} attempted.</p>`
+      : "<p>No fixes were attempted. Nothing to review.</p>";
+
   const needsYou =
     input.prs.length === 0
       ? `<p>Nothing to review.</p>`
@@ -178,8 +189,7 @@ ${rows
 <body>
 <h1>Night Crew morning report</h1>
 <p class="meta">${escapeHtml(input.target)} — ${escapeHtml(input.date)}</p>
-${attempted > 0 ? `<p>${kept} of ${attempted} fixes kept overnight. ${input.prs.length === 1 ? "1 pull request needs your review." : `${input.prs.length} pull requests need your review.`}</p>
-<p class="meta">${input.backlogBefore} open issues before the shift, ${input.queued} queued, ${attempted} attempted.</p>` : "<p>No fixes were attempted. Nothing to review.</p>"}
+${summary}
 <div class="tiles">
   <div class="tile"><span class="value">${kept}</span><span class="label">Fixes kept</span></div>
   <div class="tile"><span class="value">${rejected}</span><span class="label">Rejected</span></div>
@@ -199,7 +209,7 @@ ${input.results
   .map((result) => {
     const outcomeText = escapeHtml(result.outcome);
     const outcome =
-      result.prUrl !== undefined && result.prUrl.startsWith("https://")
+      result.prUrl?.startsWith("https://")
         ? `<a href="${escapeHtml(result.prUrl)}" rel="noopener">${outcomeText}</a>`
         : outcomeText;
     const reason = result.reason;
