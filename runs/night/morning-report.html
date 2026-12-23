@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Crew morning report — 2026-12-23</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1a1a2e;
+    --muted: #555577;
+    --card-bg: #f4f4fa;
+    --border: #d0d0e0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16161f;
+      --fg: #e8e8f0;
+      --muted: #a0a0c0;
+      --card-bg: #22222e;
+      --border: #3a3a4e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 60rem;
+    padding: 1rem;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  h1 { font-size: 1.4rem; margin-bottom: 0.2rem; }
+  h2 { font-size: 1.1rem; margin-top: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+  .meta { color: var(--muted); margin-top: 0; }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .tile {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    text-align: center;
+  }
+  .tile .value { font-size: 1.6rem; font-weight: 700; display: block; }
+  .tile .label { color: var(--muted); font-size: 0.8rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+  }
+  th { color: var(--muted); }
+  .note { color: var(--muted); font-size: 0.85rem; margin-top: 2rem; }
+  ul { padding-left: 1.2rem; }
+  .scroll { overflow-x: auto; }
+  .scroll table { min-width: 44rem; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>Night Crew morning report</h1>
+<p class="meta">athacoder/boltons — 2026-12-23</p>
+<p>98 of 99 fixes kept overnight. 23 pull requests need your review.</p>
+	<p class="meta">342 open issues before the shift, 99 queued, 99 attempted.</p>
+<div class="tiles">
+  <div class="tile"><span class="value">98</span><span class="label">Fixes kept</span></div>
+  <div class="tile"><span class="value">1</span><span class="label">Rejected</span></div>
+  <div class="tile"><span class="value">0</span><span class="label">Not attempted</span></div>
+  <div class="tile"><span class="value">6.1</span><span class="label">Hours since start</span></div>
+  <div class="tile"><span class="value">0</span><span class="label">Restarts survived</span></div>
+</div>
+<h2>Needs you</h2>
+<ul><li><strong>boltons/fileutils.py</strong> — 15 fixes: <a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">https://github.com/athacoder/boltons/pull/7</a><details><summary>Show fixes</summary><ul><li>line 730: Remove this redundant return. (python:S3626)</li><li>line 691: Remove this redundant return. (python:S3626)</li><li>line 683: Remove this redundant return. (python:S3626)</li><li>line 678: Remove this redundant return. (python:S3626)</li><li>line 673: Remove this redundant return. (python:S3626)</li><li>line 663: Remove this redundant return. (python:S3626)</li><li>line 640: Remove this redundant return. (python:S3626)</li><li>line 554: Remove this redundant return. (python:S3626)</li><li>line 489: Remove this redundant return. (python:S3626)</li><li>line 461: Remove this redundant return. (python:S3626)</li><li>line 437: Remove this redundant return. (python:S3626)</li><li>line 322: Remove this redundant return. (python:S3626)</li><li>line 308: Remove this redundant return. (python:S3626)</li><li>line 300: Remove this redundant return. (python:S3626)</li><li>line 68: Remove this redundant return. (python:S3626)</li></ul></details></li><li><strong>boltons/urlutils.py</strong> — 11 fixes: <a href="https://github.com/athacoder/boltons/pull/22" rel="noopener">https://github.com/athacoder/boltons/pull/22</a><details><summary>Show fixes</summary><ul><li>line 1284: Use the opposite operator (&quot;!=&quot;) instead. (python:S1940)</li><li>line 1220: Remove this redundant return. (python:S3626)</li><li>line 911: Remove this commented out code. (python:S125)</li><li>line 811: Use the opposite operator (&quot;!=&quot;) instead. (python:S1940)</li><li>line 651: Remove this redundant return. (python:S3626)</li><li>line 585: Remove this redundant return. (python:S3626)</li><li>line 583: Replace this list comprehension by a generator. (python:S7496)</li><li>line 522: Remove this redundant return. (python:S3626)</li><li>line 516: Replace this list comprehension by a generator. (python:S7496)</li><li>line 371: Remove this redundant return. (python:S3626)</li><li>line 319: Remove this commented out code. (python:S125)</li></ul></details></li><li><strong>boltons/iterutils.py</strong> — 8 fixes: <a href="https://github.com/athacoder/boltons/pull/10" rel="noopener">https://github.com/athacoder/boltons/pull/10</a><details><summary>Show fixes</summary><ul><li>line 1544: Remove this redundant return. (python:S3626)</li><li>line 1500: Remove this commented out code. (python:S125)</li><li>line 912: Remove this redundant return. (python:S3626)</li><li>line 721: Remove this redundant return. (python:S3626)</li><li>line 394: Remove this redundant return. (python:S3626)</li><li>line 360: Remove this redundant return. (python:S3626)</li><li>line 249: Replace this constructor call with a literal. (python:S7498)</li><li>line 192: Remove this redundant return. (python:S3626)</li></ul></details></li><li><strong>boltons/funcutils.py</strong> — 7 fixes: <a href="https://github.com/athacoder/boltons/pull/8" rel="noopener">https://github.com/athacoder/boltons/pull/8</a><details><summary>Show fixes</summary><ul><li>line 1004: Remove this redundant return. (python:S3626)</li><li>line 1001: Replace this list comprehension by a generator. (python:S7496)</li><li>line 952: Replace this list comprehension by a generator. (python:S7496)</li><li>line 777: Remove this redundant return. (python:S3626)</li><li>line 615: Replace this constructor call with a literal. (python:S7498)</li><li>line 228: Use the opposite operator (&quot;&gt;&quot;) instead. (python:S1940)</li><li>line 227: Use the opposite operator (&quot;&lt;&quot;) instead. (python:S1940)</li></ul></details></li><li><strong>boltons/cacheutils.py</strong> — 6 fixes: <a href="https://github.com/athacoder/boltons/pull/3" rel="noopener">https://github.com/athacoder/boltons/pull/3</a><details><summary>Show fixes</summary><ul><li>line 807: Replace the unused loop index &quot;i&quot; with &quot;_&quot;. (python:S1481)</li><li>line 716: Remove this redundant return. (python:S3626)</li><li>line 420: Remove this commented out code. (python:S125)</li><li>line 313: Remove this redundant return. (python:S3626)</li><li>line 233: Remove this redundant return. (python:S3626)</li><li>line 156: Remove this redundant return. (python:S3626)</li></ul></details></li><li><strong>boltons/setutils.py</strong> — 6 fixes: <a href="https://github.com/athacoder/boltons/pull/15" rel="noopener">https://github.com/athacoder/boltons/pull/15</a><details><summary>Show fixes</summary><ul><li>line 959: Remove the unused local variable &quot;self&quot;. (python:S1481)</li><li>line 655: Use the opposite operator (&quot;not in&quot;) instead. (python:S1940)</li><li>line 345: Remove this redundant return. (python:S3626)</li><li>line 327: Remove this redundant return. (python:S3626)</li><li>line 205: Remove this redundant return. (python:S3626)</li><li>line 113: Replace this constructor call with a literal. (python:S7498)</li></ul></details></li><li><strong>boltons/debugutils.py</strong> — 5 fixes: <a href="https://github.com/athacoder/boltons/pull/4" rel="noopener">https://github.com/athacoder/boltons/pull/4</a><details><summary>Show fixes</summary><ul><li>line 250: Remove this redundant return. (python:S3626)</li><li>line 244: Remove this redundant return. (python:S3626)</li><li>line 138: Remove this redundant return. (python:S3626)</li><li>line 106: Remove this redundant return. (python:S3626)</li><li>line 75: Remove this redundant return. (python:S3626)</li></ul></details></li><li><strong>boltons/listutils.py</strong> — 5 fixes: <a href="https://github.com/athacoder/boltons/pull/12" rel="noopener">https://github.com/athacoder/boltons/pull/12</a><details><summary>Show fixes</summary><ul><li>line 304: Remove this redundant return. (python:S3626)</li><li>line 275: Replace the unused local variable &quot;step&quot; with &quot;_&quot;. (python:S1481)</li><li>line 275: Replace the unused local variable &quot;stop&quot; with &quot;_&quot;. (python:S1481)</li><li>line 275: Replace the unused local variable &quot;start&quot; with &quot;_&quot;. (python:S1481)</li><li>line 150: Remove this redundant return. (python:S3626)</li></ul></details></li><li><strong>misc/bench_omd.py</strong> — 5 fixes: <a href="https://github.com/athacoder/boltons/pull/23" rel="noopener">https://github.com/athacoder/boltons/pull/23</a><details><summary>Show fixes</summary><ul><li>line 90: Replace this comprehension with passing the iterable to the collection constructor call (python:S7500)</li><li>line 86: Replace this comprehension with passing the iterable to the collection constructor call (python:S7500)</li><li>line 82: Replace this comprehension with passing the iterable to the collection constructor call (python:S7500)</li><li>line 78: Replace this comprehension with passing the iterable to the collection constructor call (python:S7500)</li><li>line 69: Remove this redundant return. (python:S3626)</li></ul></details></li><li><strong>boltons/dictutils.py</strong> — 4 fixes: <a href="https://github.com/athacoder/boltons/pull/6" rel="noopener">https://github.com/athacoder/boltons/pull/6</a><details><summary>Show fixes</summary><ul><li>line 976: Remove this redundant return. (python:S3626)</li><li>line 929: Remove this redundant return. (python:S3626)</li><li>line 380: Use the opposite operator (&quot;!=&quot;) instead. (python:S1940)</li><li>line 316: Remove this redundant return. (python:S3626)</li></ul></details></li><li><strong>boltons/socketutils.py</strong> — 4 fixes: <a href="https://github.com/athacoder/boltons/pull/16" rel="noopener">https://github.com/athacoder/boltons/pull/16</a><details><summary>Show fixes</summary><ul><li>line 591: Remove this redundant return. (python:S3626)</li><li>line 575: Remove this redundant return. (python:S3626)</li><li>line 483: Remove this redundant return. (python:S3626)</li><li>line 477: Remove this redundant return. (python:S3626)</li></ul></details></li><li><strong>boltons/ioutils.py</strong> — 3 fixes: <a href="https://github.com/athacoder/boltons/pull/9" rel="noopener">https://github.com/athacoder/boltons/pull/9</a><details><summary>Show fixes</summary><ul><li>line 558: Unpack this comprehension expression (python:S7492)</li><li>line 555: Unpack this comprehension expression (python:S7492)</li><li>line 551: Unpack this comprehension expression (python:S7492)</li></ul></details></li><li><strong>boltons/tbutils.py</strong> — 3 fixes: <a href="https://github.com/athacoder/boltons/pull/20" rel="noopener">https://github.com/athacoder/boltons/pull/20</a><details><summary>Show fixes</summary><ul><li>line 497: Remove this redundant return. (python:S3626)</li><li>line 487: Remove this redundant return. (python:S3626)</li><li>line 198: Use the opposite operator (&quot;!=&quot;) instead. (python:S1940)</li></ul></details></li><li><strong>boltons/namedutils.py</strong> — 2 fixes: <a href="https://github.com/athacoder/boltons/pull/13" rel="noopener">https://github.com/athacoder/boltons/pull/13</a><details><summary>Show fixes</summary><ul><li>line 370: Replace this constructor call with a literal. (python:S7498)</li><li>line 202: Replace this constructor call with a literal. (python:S7498)</li></ul></details></li><li><strong>boltons/queueutils.py</strong> — 2 fixes: <a href="https://github.com/athacoder/boltons/pull/14" rel="noopener">https://github.com/athacoder/boltons/pull/14</a><details><summary>Show fixes</summary><ul><li>line 150: Replace the unused local variable &quot;count&quot; with &quot;_&quot;. (python:S1481)</li><li>line 150: Replace the unused local variable &quot;priority&quot; with &quot;_&quot;. (python:S1481)</li></ul></details></li><li><strong>boltons/strutils.py</strong> — 2 fixes: <a href="https://github.com/athacoder/boltons/pull/18" rel="noopener">https://github.com/athacoder/boltons/pull/18</a><details><summary>Show fixes</summary><ul><li>line 701: Remove this redundant return. (python:S3626)</li><li>line 688: Remove this commented out code. (python:S125)</li></ul></details></li><li><strong>boltons/tableutils.py</strong> — 2 fixes: <a href="https://github.com/athacoder/boltons/pull/19" rel="noopener">https://github.com/athacoder/boltons/pull/19</a><details><summary>Show fixes</summary><ul><li>line 303: Remove this redundant return. (python:S3626)</li><li>line 260: Remove this commented out code. (python:S125)</li></ul></details></li><li><strong>boltons/timeutils.py</strong> — 2 fixes: <a href="https://github.com/athacoder/boltons/pull/21" rel="noopener">https://github.com/athacoder/boltons/pull/21</a><details><summary>Show fixes</summary><ul><li>line 455: Remove this redundant return. (python:S3626)</li><li>line 276: Replace the unused local variable &quot;bbound&quot; with &quot;_&quot;. (python:S1481)</li></ul></details></li><li><strong>misc/linkify_changelog.py</strong> — 2 fixes: <a href="https://github.com/athacoder/boltons/pull/24" rel="noopener">https://github.com/athacoder/boltons/pull/24</a><details><summary>Show fixes</summary><ul><li>line 29: Remove this commented out code. (python:S125)</li><li>line 18: Remove this commented out code. (python:S125)</li></ul></details></li><li><strong>boltons/deprutils.py</strong> — 1 fix: <a href="https://github.com/athacoder/boltons/pull/5" rel="noopener">https://github.com/athacoder/boltons/pull/5</a><details><summary>Show fixes</summary><ul><li>line 63: Remove this redundant return. (python:S3626)</li></ul></details></li><li><strong>boltons/jsonutils.py</strong> — 1 fix: <a href="https://github.com/athacoder/boltons/pull/11" rel="noopener">https://github.com/athacoder/boltons/pull/11</a><details><summary>Show fixes</summary><ul><li>line 273: Remove this redundant return. (python:S3626)</li></ul></details></li><li><strong>boltons/statsutils.py</strong> — 1 fix: <a href="https://github.com/athacoder/boltons/pull/17" rel="noopener">https://github.com/athacoder/boltons/pull/17</a><details><summary>Show fixes</summary><ul><li>line 232: Remove this redundant return. (python:S3626)</li></ul></details></li><li><strong>misc/table_html_app.py</strong> — 1 fix: <a href="https://github.com/athacoder/boltons/pull/25" rel="noopener">https://github.com/athacoder/boltons/pull/25</a><details><summary>Show fixes</summary><ul><li>line 156: Remove the unused local variable &quot;atr&quot;. (python:S1481)</li></ul></details></li></ul>
+<h2>Why fixes were rejected</h2>
+<table>
+<thead><tr><th>Stage</th><th>Reason</th><th>Count</th></tr></thead>
+<tbody>
+<tr><td>check</td><td>tests failed</td><td>1</td></tr>
+</tbody>
+</table>
+<h2>Every attempt</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Outcome</th><th>Rule</th><th>File</th><th>Line</th><th>Message</th><th>Time</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/3" rel="noopener">kept</a></td><td>python:S1481</td><td>boltons/cacheutils.py</td><td>807</td><td>Replace the unused loop index &quot;i&quot; with &quot;_&quot;.</td><td>1m 50s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/3" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/cacheutils.py</td><td>716</td><td>Remove this redundant return.</td><td>1m 11s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/3" rel="noopener">kept</a></td><td>python:S125</td><td>boltons/cacheutils.py</td><td>420</td><td>Remove this commented out code.</td><td>2m 22s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/3" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/cacheutils.py</td><td>313</td><td>Remove this redundant return.</td><td>1m 18s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/3" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/cacheutils.py</td><td>233</td><td>Remove this redundant return.</td><td>1m 26s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/3" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/cacheutils.py</td><td>156</td><td>Remove this redundant return.</td><td>1m 17s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/4" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/debugutils.py</td><td>250</td><td>Remove this redundant return.</td><td>1m 16s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/4" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/debugutils.py</td><td>244</td><td>Remove this redundant return.</td><td>1m 6s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/4" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/debugutils.py</td><td>138</td><td>Remove this redundant return.</td><td>1m 8s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/4" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/debugutils.py</td><td>106</td><td>Remove this redundant return.</td><td>1m 4s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/4" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/debugutils.py</td><td>75</td><td>Remove this redundant return.</td><td>1m 7s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/5" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/deprutils.py</td><td>63</td><td>Remove this redundant return.</td><td>1m 9s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/6" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/dictutils.py</td><td>976</td><td>Remove this redundant return.</td><td>1m 14s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/6" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/dictutils.py</td><td>929</td><td>Remove this redundant return.</td><td>1m 4s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/6" rel="noopener">kept</a></td><td>python:S1940</td><td>boltons/dictutils.py</td><td>380</td><td>Use the opposite operator (&quot;!=&quot;) instead.</td><td>5m 52s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/6" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/dictutils.py</td><td>316</td><td>Remove this redundant return.</td><td>1m 18s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>730</td><td>Remove this redundant return.</td><td>1m 20s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>691</td><td>Remove this redundant return.</td><td>1m 9s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>683</td><td>Remove this redundant return.</td><td>1m 12s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>678</td><td>Remove this redundant return.</td><td>1m 21s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>673</td><td>Remove this redundant return.</td><td>1m 13s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>663</td><td>Remove this redundant return.</td><td>1m 22s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>640</td><td>Remove this redundant return.</td><td>1m 18s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>554</td><td>Remove this redundant return.</td><td>1m 26s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>489</td><td>Remove this redundant return.</td><td>2m 14s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>461</td><td>Remove this redundant return.</td><td>1m 21s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>437</td><td>Remove this redundant return.</td><td>1m 5s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>322</td><td>Remove this redundant return.</td><td>1m 21s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>308</td><td>Remove this redundant return.</td><td>1m 57s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>300</td><td>Remove this redundant return.</td><td>1m 8s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/7" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/fileutils.py</td><td>68</td><td>Remove this redundant return.</td><td>1m 5s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/8" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/funcutils.py</td><td>1004</td><td>Remove this redundant return.</td><td>1m 9s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/8" rel="noopener">kept</a></td><td>python:S7496</td><td>boltons/funcutils.py</td><td>1001</td><td>Replace this list comprehension by a generator.</td><td>1m 31s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/8" rel="noopener">kept</a></td><td>python:S7496</td><td>boltons/funcutils.py</td><td>952</td><td>Replace this list comprehension by a generator.</td><td>1m 5s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/8" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/funcutils.py</td><td>777</td><td>Remove this redundant return.</td><td>1m 24s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/8" rel="noopener">kept</a></td><td>python:S7498</td><td>boltons/funcutils.py</td><td>615</td><td>Replace this constructor call with a literal.</td><td>1m 22s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/8" rel="noopener">kept</a></td><td>python:S1940</td><td>boltons/funcutils.py</td><td>228</td><td>Use the opposite operator (&quot;&gt;&quot;) instead.</td><td>2m 22s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/8" rel="noopener">kept</a></td><td>python:S1940</td><td>boltons/funcutils.py</td><td>227</td><td>Use the opposite operator (&quot;&lt;&quot;) instead.</td><td>1m 45s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/9" rel="noopener">kept</a></td><td>python:S7492</td><td>boltons/ioutils.py</td><td>558</td><td>Unpack this comprehension expression</td><td>1m 9s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/9" rel="noopener">kept</a></td><td>python:S7492</td><td>boltons/ioutils.py</td><td>555</td><td>Unpack this comprehension expression</td><td>1m 9s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/9" rel="noopener">kept</a></td><td>python:S7492</td><td>boltons/ioutils.py</td><td>551</td><td>Unpack this comprehension expression</td><td>1m 26s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/10" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/iterutils.py</td><td>1544</td><td>Remove this redundant return.</td><td>1m 33s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/10" rel="noopener">kept</a></td><td>python:S125</td><td>boltons/iterutils.py</td><td>1500</td><td>Remove this commented out code.</td><td>1m 38s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/10" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/iterutils.py</td><td>912</td><td>Remove this redundant return.</td><td>1m 22s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/10" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/iterutils.py</td><td>721</td><td>Remove this redundant return.</td><td>1m 8s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/10" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/iterutils.py</td><td>394</td><td>Remove this redundant return.</td><td>1m 15s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/10" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/iterutils.py</td><td>360</td><td>Remove this redundant return.</td><td>1m 42s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/10" rel="noopener">kept</a></td><td>python:S7498</td><td>boltons/iterutils.py</td><td>249</td><td>Replace this constructor call with a literal.</td><td>1m 2s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/10" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/iterutils.py</td><td>192</td><td>Remove this redundant return.</td><td>1m 6s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/11" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/jsonutils.py</td><td>273</td><td>Remove this redundant return.</td><td>1m 7s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/12" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/listutils.py</td><td>304</td><td>Remove this redundant return.</td><td>1m 22s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/12" rel="noopener">kept</a></td><td>python:S1481</td><td>boltons/listutils.py</td><td>275</td><td>Replace the unused local variable &quot;step&quot; with &quot;_&quot;.</td><td>1m 29s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/12" rel="noopener">kept</a></td><td>python:S1481</td><td>boltons/listutils.py</td><td>275</td><td>Replace the unused local variable &quot;stop&quot; with &quot;_&quot;.</td><td>1m 21s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/12" rel="noopener">kept</a></td><td>python:S1481</td><td>boltons/listutils.py</td><td>275</td><td>Replace the unused local variable &quot;start&quot; with &quot;_&quot;.</td><td>1m 6s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/12" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/listutils.py</td><td>150</td><td>Remove this redundant return.</td><td>1m 5s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/13" rel="noopener">kept</a></td><td>python:S7498</td><td>boltons/namedutils.py</td><td>370</td><td>Replace this constructor call with a literal.</td><td>1m 24s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/13" rel="noopener">kept</a></td><td>python:S7498</td><td>boltons/namedutils.py</td><td>202</td><td>Replace this constructor call with a literal.</td><td>1m 23s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/14" rel="noopener">kept</a></td><td>python:S1481</td><td>boltons/queueutils.py</td><td>150</td><td>Replace the unused local variable &quot;count&quot; with &quot;_&quot;.</td><td>1m 6s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/14" rel="noopener">kept</a></td><td>python:S1481</td><td>boltons/queueutils.py</td><td>150</td><td>Replace the unused local variable &quot;priority&quot; with &quot;_&quot;.</td><td>1m 13s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/15" rel="noopener">kept</a></td><td>python:S1481</td><td>boltons/setutils.py</td><td>959</td><td>Remove the unused local variable &quot;self&quot;.</td><td>6m 30s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/15" rel="noopener">kept</a></td><td>python:S1940</td><td>boltons/setutils.py</td><td>655</td><td>Use the opposite operator (&quot;not in&quot;) instead.</td><td>1m 1s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/15" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/setutils.py</td><td>345</td><td>Remove this redundant return.</td><td>1m 15s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/15" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/setutils.py</td><td>327</td><td>Remove this redundant return.</td><td>1m 18s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/15" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/setutils.py</td><td>205</td><td>Remove this redundant return.</td><td>1m 36s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/15" rel="noopener">kept</a></td><td>python:S7498</td><td>boltons/setutils.py</td><td>113</td><td>Replace this constructor call with a literal.</td><td>1m 3s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/16" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/socketutils.py</td><td>591</td><td>Remove this redundant return.</td><td>1m 28s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/16" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/socketutils.py</td><td>575</td><td>Remove this redundant return.</td><td>1m 19s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/16" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/socketutils.py</td><td>483</td><td>Remove this redundant return.</td><td>1m 24s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/16" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/socketutils.py</td><td>477</td><td>Remove this redundant return.</td><td>1m 7s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/17" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/statsutils.py</td><td>232</td><td>Remove this redundant return.</td><td>1m 37s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/18" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/strutils.py</td><td>701</td><td>Remove this redundant return.</td><td>1m 24s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/18" rel="noopener">kept</a></td><td>python:S125</td><td>boltons/strutils.py</td><td>688</td><td>Remove this commented out code.</td><td>1m 50s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/19" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/tableutils.py</td><td>303</td><td>Remove this redundant return.</td><td>1m 14s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/19" rel="noopener">kept</a></td><td>python:S125</td><td>boltons/tableutils.py</td><td>260</td><td>Remove this commented out code.</td><td>1m 7s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/20" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/tbutils.py</td><td>497</td><td>Remove this redundant return.</td><td>1m 15s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/20" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/tbutils.py</td><td>487</td><td>Remove this redundant return.</td><td>1m 24s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/20" rel="noopener">kept</a></td><td>python:S1940</td><td>boltons/tbutils.py</td><td>198</td><td>Use the opposite operator (&quot;!=&quot;) instead.</td><td>1m 31s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/21" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/timeutils.py</td><td>455</td><td>Remove this redundant return.</td><td>1m 16s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/21" rel="noopener">kept</a></td><td>python:S1481</td><td>boltons/timeutils.py</td><td>276</td><td>Replace the unused local variable &quot;bbound&quot; with &quot;_&quot;.</td><td>1m 19s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/22" rel="noopener">kept</a></td><td>python:S1940</td><td>boltons/urlutils.py</td><td>1284</td><td>Use the opposite operator (&quot;!=&quot;) instead.</td><td>3m 57s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/22" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/urlutils.py</td><td>1220</td><td>Remove this redundant return.</td><td>1m 8s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/22" rel="noopener">kept</a></td><td>python:S125</td><td>boltons/urlutils.py</td><td>911</td><td>Remove this commented out code.</td><td>1m 23s</td><td></td></tr>
+<tr><td>rejected</td><td>python:S1940</td><td>boltons/urlutils.py</td><td>816</td><td>Use the opposite operator (&quot;!=&quot;) instead.</td><td>3m 41s</td><td>tests failed: ition) =========================== short test summary info ============================ FAILED tests/test_urlutils.py::test_not_equal - RecursionE...</td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/22" rel="noopener">kept</a></td><td>python:S1940</td><td>boltons/urlutils.py</td><td>811</td><td>Use the opposite operator (&quot;!=&quot;) instead.</td><td>1m 25s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/22" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/urlutils.py</td><td>651</td><td>Remove this redundant return.</td><td>1m 20s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/22" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/urlutils.py</td><td>585</td><td>Remove this redundant return.</td><td>1m 27s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/22" rel="noopener">kept</a></td><td>python:S7496</td><td>boltons/urlutils.py</td><td>583</td><td>Replace this list comprehension by a generator.</td><td>1m 21s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/22" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/urlutils.py</td><td>522</td><td>Remove this redundant return.</td><td>1m 28s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/22" rel="noopener">kept</a></td><td>python:S7496</td><td>boltons/urlutils.py</td><td>516</td><td>Replace this list comprehension by a generator.</td><td>1m 6s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/22" rel="noopener">kept</a></td><td>python:S3626</td><td>boltons/urlutils.py</td><td>371</td><td>Remove this redundant return.</td><td>1m 14s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/22" rel="noopener">kept</a></td><td>python:S125</td><td>boltons/urlutils.py</td><td>319</td><td>Remove this commented out code.</td><td>1m 2s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/23" rel="noopener">kept</a></td><td>python:S7500</td><td>misc/bench_omd.py</td><td>90</td><td>Replace this comprehension with passing the iterable to the collection constructor call</td><td>1m 17s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/23" rel="noopener">kept</a></td><td>python:S7500</td><td>misc/bench_omd.py</td><td>86</td><td>Replace this comprehension with passing the iterable to the collection constructor call</td><td>1m 15s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/23" rel="noopener">kept</a></td><td>python:S7500</td><td>misc/bench_omd.py</td><td>82</td><td>Replace this comprehension with passing the iterable to the collection constructor call</td><td>1m 23s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/23" rel="noopener">kept</a></td><td>python:S7500</td><td>misc/bench_omd.py</td><td>78</td><td>Replace this comprehension with passing the iterable to the collection constructor call</td><td>1m 12s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/23" rel="noopener">kept</a></td><td>python:S3626</td><td>misc/bench_omd.py</td><td>69</td><td>Remove this redundant return.</td><td>1m 9s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/24" rel="noopener">kept</a></td><td>python:S125</td><td>misc/linkify_changelog.py</td><td>29</td><td>Remove this commented out code.</td><td>1m 14s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/24" rel="noopener">kept</a></td><td>python:S125</td><td>misc/linkify_changelog.py</td><td>18</td><td>Remove this commented out code.</td><td>1m 7s</td><td></td></tr>
+<tr><td><a href="https://github.com/athacoder/boltons/pull/25" rel="noopener">kept</a></td><td>python:S1481</td><td>misc/table_html_app.py</td><td>156</td><td>Remove the unused local variable &quot;atr&quot;.</td><td>1m 16s</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">The backlog number only drops after you merge. Open issues before the shift: 342.</p>
+</body>
+</html>

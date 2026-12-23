@@ -2,7 +2,7 @@
 
 A night shift for your SonarQube backlog. It fixes small issues one at a time, tests each fix, and leaves pull requests for you to review in the morning.
 
-[SonarQube project and quality gate](https://sonarcloud.io/project/overview?id=athacoder_night-crew) · [Pull requests it opened](https://github.com/athacoder/boltons/pulls)
+[SonarQube project and quality gate](https://sonarcloud.io/project/overview?id=athacoder_night-crew) · [The 6-hour log](runs/night/night-shift.log) · [Morning report](runs/night/morning-report.html) · [Pull requests it opened](https://github.com/athacoder/boltons/pulls)
 
 ## The problem
 
@@ -10,7 +10,18 @@ Static analysis finds hundreds of small issues that nobody has time for. Each on
 
 ## The run
 
-The first 6-hour shift is in progress. Its log and morning report will be added to `runs/night/` when it ends.
+One unattended shift on 2026-12-23, 11:56:50 to 17:59:51 UTC: **6.1 hours**, on one laptop, with a local model.
+
+| Open issues before | Queued | Attempted | Kept | Rejected | Pull requests | Restarts |
+|---|---|---|---|---|---|---|
+| 342 | 99 | 99 | **98** | 1 | 23 | 0 |
+
+- The queue was empty after 2.4 hours. For the rest of the shift the Scout checked for new issues every 15 minutes.
+- 3 issues needed more than one attempt. The rejected one kept failing: SonarQube suggests `!=` there, but inside `__ne__` that makes the method call itself forever, and the tests caught it.
+- The kill and restart in the video is from a separate test before this shift.
+- The log is as the crew wrote it. The report was rendered again after the shift, from the crew's saved results, with a clearer layout.
+
+![Top of the morning report](runs/night/morning-report.png)
 
 Target: [athacoder/boltons](https://github.com/athacoder/boltons), a fork of [mahmoud/boltons](https://github.com/mahmoud/boltons), a Python library with 621 tests. Pull requests are opened only on the fork.
 
