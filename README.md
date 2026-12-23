@@ -2,7 +2,7 @@
 
 A night shift for your SonarQube backlog. It fixes small issues one at a time, tests each fix, and leaves pull requests for you to review in the morning.
 
-[SonarQube project and quality gate](https://sonarcloud.io/project/overview?id=athacoder_night-crew) · [The 6-hour log](runs/night/night-shift.log) · [Morning report](runs/night/morning-report.html) · [Pull requests it opened](https://github.com/athacoder/boltons/pulls)
+[SonarQube project and quality gate](https://sonarcloud.io/project/overview?id=athacoder_night-crew) · [The 6-hour log](runs/night/night-shift.log) · [Morning report](runs/night/morning-report.html) · [Pull requests it opened](https://github.com/athacoder/boltons/pulls) · [Demo video](https://youtu.be/-iEMv2FJpGs)
 
 ## The problem
 
