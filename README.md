@@ -66,7 +66,7 @@ For a night, drop `LIMIT` and set `SHIFT_HOURS`. When the queue is empty, the Sc
 
 | Tool | What it did |
 |---|---|
-| [Tirion](https://tirion.dev) | Main build tool: wrote the code in `src/`. Also runs as the nightly Fixer |
+| [Tirion](https://github.com/tirioncode/tirion) | Main build tool: wrote the code in `src/`. Also runs as the nightly Fixer |
 | [Omega](https://docs.futureagi.com/docs/omega) | Runs the per-issue workflow, checkpoints and the Fixer subagent |
 | [SonarQube Cloud](https://sonarcloud.io) | The backlog, the pull request checks, and the quality gate on this repository |
 | Qwen4-35B-A3B, run locally with llama.cpp | The model behind Tirion, for the build and for the shift |
